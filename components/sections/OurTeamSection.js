@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
+import { supabase } from "@/lib/supabase/client";
 import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
@@ -13,10 +14,39 @@ if (typeof window !== "undefined") {
 
 export default function OurTeamSection({ excludeSlug = "", title = "Our Team", members = [] }) {
   const containerRef = useRef(null);
+  const [liveMembers, setLiveMembers] = useState(members);
+
+  useEffect(() => {
+    setLiveMembers(members);
+  }, [members]);
+
+  useEffect(() => {
+    let active = true;
+    supabase
+      .from('team')
+      .select('*')
+      .order('order_index')
+      .then(({ data }) => {
+        if (!active || !data) return;
+        const formatted = data
+          .filter(m => {
+            const s = (m.gender || 'active').toLowerCase();
+            return s !== 'archived' && s !== 'inactive';
+          })
+          .map(m => ({
+            ...m,
+            bio: m.bio || [],
+            qualifications: m.qualifications || [],
+          }));
+        setLiveMembers(formatted);
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
 
   const filteredMembers = excludeSlug 
-    ? members.filter((m) => m.slug !== excludeSlug)
-    : members;
+    ? liveMembers.filter((m) => m.slug !== excludeSlug)
+    : liveMembers;
 
   useGSAP(() => {
     if (!containerRef.current) return;

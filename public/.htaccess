@@ -1,0 +1,43 @@
+Options -Indexes
+RewriteEngine On
+
+# Block direct web access to PHP secrets/config files
+<FilesMatch "^(config\.php|config\.example\.php)$">
+  Require all denied
+</FilesMatch>
+
+# Route Next.js API paths to PHP handlers
+RewriteRule ^api/upload/?$ /api/upload.php [L,QSA]
+RewriteRule ^api/signed-url/?$ /api/signed-url.php [L,QSA]
+RewriteRule ^api/appointments/notify/?$ /api/appointments/notify.php [L,QSA]
+
+# Serve existing files and directories directly
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Dynamic Admin Edit routes (handle any existing or newly created ID)
+RewriteRule ^dashboard/projects/[^/]+/edit/(.+)$ /dashboard/projects/_/edit/$1 [L]
+RewriteRule ^dashboard/projects/[^/]+/edit/?$ /dashboard/projects/_/edit/index.html [L]
+
+RewriteRule ^dashboard/blog/[^/]+/edit/(.+)$ /dashboard/blog/_/edit/$1 [L]
+RewriteRule ^dashboard/blog/[^/]+/edit/?$ /dashboard/blog/_/edit/index.html [L]
+
+RewriteRule ^dashboard/team/[^/]+/edit/(.+)$ /dashboard/team/_/edit/$1 [L]
+RewriteRule ^dashboard/team/[^/]+/edit/?$ /dashboard/team/_/edit/index.html [L]
+
+# Dynamic Public Detail routes (fallback for newly created items not pre-rendered at build time)
+RewriteRule ^projects/[^/]+/(.+)$ /projects/_/$1 [L]
+RewriteRule ^projects/[^/]+/?$ /projects/_/index.html [L]
+
+RewriteRule ^blog/[^/]+/(.+)$ /blog/_/$1 [L]
+RewriteRule ^blog/[^/]+/?$ /blog/_/index.html [L]
+
+RewriteRule ^team/[^/]+/(.+)$ /team/_/$1 [L]
+RewriteRule ^team/[^/]+/?$ /team/_/index.html [L]
+
+RewriteRule ^careers/[^/]+/(.+)$ /careers/_/$1 [L]
+RewriteRule ^careers/[^/]+/?$ /careers/_/index.html [L]
+
+# Custom 404 page
+ErrorDocument 404 /404.html

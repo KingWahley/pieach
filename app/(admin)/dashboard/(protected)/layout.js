@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { UnsavedChangesProvider } from '@/lib/unsavedChangesContext';
 import { supabase } from '@/lib/supabase/client';
 
@@ -20,6 +20,8 @@ function clearAuthCookies() {
 }
 
 export default function ProtectedLayout({ children }) {
+  const [authReady, setAuthReady] = useState(false);
+
   useEffect(() => {
     let isMounted = true;
 
@@ -51,8 +53,10 @@ export default function ProtectedLayout({ children }) {
         } else {
           syncAuthCookie(session.access_token);
         }
+        setAuthReady(true);
       } catch (err) {
         console.error('Session sync error:', err);
+        window.location.replace('/dashboard/login?expired=1');
       }
     };
 
@@ -89,6 +93,14 @@ export default function ProtectedLayout({ children }) {
       document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
     };
   }, []);
+
+  if (!authReady) {
+    return (
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#FAF6EE', color: '#420C0C', fontFamily: 'sans-serif', fontSize: '14px' }}>
+        Verifying session...
+      </div>
+    );
+  }
 
   return (
     <UnsavedChangesProvider>

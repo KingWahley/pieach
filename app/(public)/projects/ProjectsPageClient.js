@@ -1,7 +1,8 @@
 // app/(public)/projects/ProjectsPageClient.js
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
+import { supabase } from "@/lib/supabase/client";
 import Link from "next/link";
 import Image from "next/image";
 import ProjectsHeroSection from "@/components/sections/ProjectsHeroSection";
@@ -18,9 +19,45 @@ if (typeof window !== "undefined") {
 }
 
 export default function ProjectsPageClient({ initialProjects, categories = [] }) {
+  const [projects, setProjects] = useState(initialProjects || []);
+  const [liveCategories, setLiveCategories] = useState(categories || []);
   const [activeFilter, setActiveFilter] = useState("all");
   const [hasScrolledIn, setHasScrolledIn] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
+
+  useEffect(() => {
+    let active = true;
+    async function refresh() {
+      try {
+        const [{ data: projData }, { data: catData }] = await Promise.all([
+          supabase.from('projects').select('*').neq('status', 'Draft'),
+          supabase.from('project_categories').select('*'),
+        ]);
+        if (!active) return;
+        if (projData) {
+          setProjects(projData.map(p => ({
+            id: p.id,
+            title: p.title,
+            slug: p.slug,
+            category: p.category,
+            groups: p.groups || [],
+            image: p.image,
+            description: p.description,
+            year: p.year,
+            location: p.location,
+            specs: p.specs || {},
+            gallery: p.gallery || [],
+            status: p.status,
+          })));
+        }
+        if (catData) setLiveCategories(catData);
+      } catch (err) {
+        console.error('Failed to refresh projects:', err);
+      }
+    }
+    refresh();
+    return () => { active = false; };
+  }, []);
 
   const introRef = useRef(null);
   const gridRef = useRef(null);
@@ -28,9 +65,9 @@ export default function ProjectsPageClient({ initialProjects, categories = [] })
   const statsRef = useRef(null);
 
   // Get active categories: categories that exist in project_categories AND are tagged in at least one project
-  const activeCategories = (categories || []).filter(cat => {
+  const activeCategories = (liveCategories || []).filter(cat => {
     const catNameLower = cat.name.trim().toLowerCase();
-    return initialProjects.some(p => {
+    return projects.some(p => {
       const pCats = p.category ? p.category.split(',').map(s => s.trim().toLowerCase()) : [];
       return pCats.includes(catNameLower);
     });
@@ -45,8 +82,8 @@ export default function ProjectsPageClient({ initialProjects, categories = [] })
   ];
 
   const filteredProjects = activeFilter === "all"
-    ? initialProjects
-    : initialProjects.filter((p) => {
+    ? projects
+    : projects.filter((p) => {
         if (!p) return false;
         
         // Split project category string into array and check if activeFilter matches

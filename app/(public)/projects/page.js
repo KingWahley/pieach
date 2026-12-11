@@ -2,7 +2,6 @@
 import { createServerClient } from "@/lib/supabase/server";
 import ProjectsPageClient from "./ProjectsPageClient";
 
-export const revalidate = 60; // Revalidate every minute
 
 export const metadata = {
   title: "Projects | PIEACH Limited",

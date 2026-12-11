@@ -2,7 +2,6 @@
 import CareersPageContent from "@/components/sections/CareersPageContent";
 import { createServerClient } from "@/lib/supabase/server";
 
-export const revalidate = 60; // Revalidate every minute
 
 export const metadata = {
   title: "Careers | PIEACH Limited",

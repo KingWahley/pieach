@@ -8,7 +8,6 @@ import BlogSection from "@/components/sections/BlogSection";
 import CTASection from "@/components/sections/CTASection";
 import { createServerClient } from "@/lib/supabase/server";
 
-export const revalidate = 60; // Revalidate every minute
 
 export default async function Home() {
   const supabase = createServerClient();

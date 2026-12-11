@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
+import { supabase } from "@/lib/supabase/client";
 import Link from "next/link";
 import CareersHeroSection from "@/components/sections/CareersHeroSection";
 import CTASection from "@/components/sections/CTASection";
@@ -166,6 +167,21 @@ const PHILOSOPHY_ITEMS = [
 ];
 
 export default function CareersPageContent({ vacancies = [] }) {
+  const [liveVacancies, setLiveVacancies] = useState(vacancies);
+
+  useEffect(() => {
+    let active = true;
+    supabase
+      .from('vacancies')
+      .select('*')
+      .eq('status', 'published')
+      .then(({ data }) => {
+        if (active && data) setLiveVacancies(data);
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
+
   const spiritRef = useRef(null);
   const philosophyRef = useRef(null);
   const elevateRef = useRef(null);
@@ -175,8 +191,8 @@ export default function CareersPageContent({ vacancies = [] }) {
   const quotesRef = useRef(null);
 
   const activeVacancies =
-    vacancies.length > 0
-      ? vacancies.map((v) => ({
+    liveVacancies.length > 0
+      ? liveVacancies.map((v) => ({
           slug: v.id,
           title: v.title,
           type: `${v.location.toUpperCase()} — ${v.type.toUpperCase()}`,

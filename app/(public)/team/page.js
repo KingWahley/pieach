@@ -6,7 +6,6 @@ import TeamQuoteSection from "@/components/sections/TeamQuoteSection";
 import CTASection from "@/components/sections/CTASection";
 import { createServerClient } from "@/lib/supabase/server";
 
-export const revalidate = 60; // Revalidate every minute
 
 export const metadata = {
   title: "Our Team | PIEACH Limited",
