@@ -212,7 +212,7 @@ export default function MediaPage() {
     <DashboardLayout title="Media Library" subtitle="Manage images, documents, and other assets">
       <div className="flex flex-col h-full overflow-hidden">
         {/* Header Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-6">
           {stats.map((stat, i) => (
             <div key={i} className="bg-white border border-[var(--stone-dark)] border-t-4 border-t-[var(--gold)] rounded-xl p-5 shadow-sm">
               <div className="text-2xl font-bold text-[var(--burgundy)]">{stat.value}</div>
@@ -222,8 +222,8 @@ export default function MediaPage() {
         </div>
 
         {/* Toolbar */}
-        <div className="flex items-center justify-between mb-6 gap-4">
-          <div className="flex-1 relative">
+        <div className="flex flex-wrap items-center justify-between mb-6 gap-3 sm:gap-4">
+          <div className="flex-1 min-w-[200px] relative">
             <Icons.search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--ink-light)]" />
             <input 
               type="text"
@@ -234,7 +234,7 @@ export default function MediaPage() {
             />
           </div>
           
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             {selectedIds.length > 0 && (
               <div className="flex gap-2">
                 <button 
@@ -273,10 +273,10 @@ export default function MediaPage() {
         </div>
 
         {/* Main Split Content */}
-        <div className="flex flex-1 gap-6 min-h-0">
+        <div className="flex flex-col lg:flex-row flex-1 gap-6 min-h-0">
           {/* Left: Media Grid/List */}
-          <div className={`flex-1 bg-white border border-[var(--stone-dark)] rounded-2xl overflow-hidden flex flex-col shadow-sm transition-all duration-300 ${selectedFile ? 'flex-[1.5]' : ''}`}>
-            <div className="flex-1 overflow-y-auto p-6 scroll-smooth">
+          <div className={`flex-1 bg-white border border-[var(--stone-dark)] rounded-2xl overflow-hidden flex flex-col shadow-sm transition-all duration-300 ${selectedFile ? 'lg:flex-[1.5]' : ''}`}>
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6 scroll-smooth">
               {filteredAndSortedData.length === 0 ? (
                 <div className="h-full flex items-center justify-center">
                   <EmptyState 
@@ -351,7 +351,8 @@ export default function MediaPage() {
                   ))}
                 </div>
               ) : (
-                <table className="w-full text-left">
+                <div className="table-responsive">
+                <table className="w-full text-left min-w-[640px]">
                   <thead className="sticky top-0 bg-white border-b border-[var(--stone-dark)] z-10">
                     <tr>
                       <th className="px-4 py-3 w-10">
@@ -428,6 +429,7 @@ export default function MediaPage() {
                     ))}
                   </tbody>
                 </table>
+                </div>
               )}
             </div>
             <Pagination 
@@ -441,7 +443,7 @@ export default function MediaPage() {
           
           {/* Right: Details Panel (Conditional) */}
           {selectedFile && (
-            <div className="w-[400px] bg-white border border-[var(--stone-dark)] rounded-2xl flex flex-col shadow-md animate-in slide-in-from-right duration-300">
+            <div className="fixed inset-0 z-50 lg:static lg:z-auto w-full lg:w-[400px] bg-white border border-[var(--stone-dark)] lg:rounded-2xl flex flex-col shadow-md animate-in slide-in-from-right duration-300">
               <div className="p-5 border-b border-[var(--stone-dark)] flex items-center justify-between">
                 <h2 className="text-sm font-bold text-[var(--burgundy)] uppercase tracking-wider">Asset Details</h2>
                 <button 

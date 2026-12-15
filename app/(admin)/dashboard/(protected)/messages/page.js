@@ -148,7 +148,7 @@ export default function MessagesPage() {
         </div>
 
         {/* Stats Cards */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginBottom: '24px' }}>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
           <div style={{ background: 'var(--white)', border: '1px solid var(--stone-dark)', borderTop: '3px solid var(--gold)', borderRadius: '6px', padding: '14px' }}>
             <div style={{ fontSize: '24px', fontWeight: 'bold', color: 'var(--burgundy)', lineHeight: 1 }}>{totalEntries}</div>
             <div style={{ fontSize: '10px', color: 'var(--ink-light)', marginTop: '6px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Total Entries</div>
@@ -167,9 +167,9 @@ export default function MessagesPage() {
         {/* Messages Container */}
         <div className="bg-[#FAF7F2] border border-[#DDD5C8] rounded-lg overflow-hidden">
           {/* Section Toolbar */}
-          <div className="px-6 py-4 border-b border-[#DDD5C8] flex justify-between items-center bg-white">
+          <div className="px-4 sm:px-6 py-4 border-b border-[#DDD5C8] flex flex-wrap justify-between items-center gap-3 bg-white">
             <span className="text-[11px] font-bold text-[#32171B] tracking-widest uppercase">Messages</span>
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-2 sm:gap-3">
               <button 
                 onClick={() => handleBulkStatus('read')}
                 disabled={selectedIds.length === 0}
@@ -195,8 +195,8 @@ export default function MessagesPage() {
           </div>
 
           {/* Filters Row */}
-          <div className="p-4 flex gap-3 bg-white border-b border-[#DDD5C8]">
-            <div className="search-box" style={{ flex: '1', maxWidth: '100%' }}>
+          <div className="p-4 flex flex-wrap gap-3 bg-white border-b border-[#DDD5C8]">
+            <div className="search-box" style={{ flex: '1 1 220px', maxWidth: '100%' }}>
               <Icons.search className="w-4 h-4 text-[#9A8C82]" />
               <input 
                 type="text" 
@@ -436,7 +436,7 @@ export default function MessagesPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="p-3 bg-white border border-[var(--stone-dark)] rounded-md">
                 <div style={{ fontSize: '10px', color: 'var(--ink-light)', textTransform: 'uppercase', fontWeight: 'bold', marginBottom: '4px' }}>Email Address</div>
                 <div style={{ fontSize: '13px', color: 'var(--ink)', fontWeight: 'medium' }}>{viewingMsg.email}</div>

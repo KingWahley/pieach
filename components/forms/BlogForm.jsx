@@ -173,7 +173,7 @@ export default function BlogForm({ initialData, onSave, onCancel, isNew = false,
           </div>
 
           {/* Category & Author */}
-          <div className="grid grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             <div className="flex flex-col gap-2">
               <label className="text-[10px] font-bold text-[#32171B] uppercase tracking-wider">CATEGORY</label>
               <select 
@@ -199,7 +199,7 @@ export default function BlogForm({ initialData, onSave, onCancel, isNew = false,
           </div>
 
           {/* Status & Date */}
-          <div className="grid grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             <div className="flex flex-col gap-2">
               <label className="text-[10px] font-bold text-[#32171B] uppercase tracking-wider">POST STATUS</label>
               <select 

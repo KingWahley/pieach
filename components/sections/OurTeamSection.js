@@ -76,7 +76,7 @@ export default function OurTeamSection({ excludeSlug = "", title = "Our Team", m
       { opacity: 1, y: 0, duration: 0.8, stagger: 0.12, ease: "power3.out" },
       "-=0.4"
     );
-  }, { scope: containerRef });
+  }, { dependencies: [filteredMembers.length], scope: containerRef });
 
   return (
     <section 

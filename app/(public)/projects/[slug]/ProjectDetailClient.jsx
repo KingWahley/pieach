@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { usePathname } from 'next/navigation';
+import { useUrlSegment } from '@/hooks/useUrlSegment';
 import Link from 'next/link';
 import Image from 'next/image';
 import { supabase } from '@/lib/supabase/client';
@@ -29,18 +29,15 @@ function pickRelated(project, allProjects) {
   }).slice(0, 3);
 }
 
-export default function ProjectDetailClient({ initialProject, initialRelated = [] }) {
-  const pathname = usePathname();
-  const segments = (pathname || '').split('/').filter(Boolean);
-  const urlSlug = segments[1] ? decodeURIComponent(segments[1]) : null;
+export default function ProjectDetailClient() {
+  const urlSlug = useUrlSegment(1);
 
-  const [project, setProject] = useState(initialProject);
-  const [related, setRelated] = useState(initialRelated);
-  const [loading, setLoading] = useState(!initialProject);
+  const [project, setProject] = useState(null);
+  const [related, setRelated] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!urlSlug || urlSlug === '_') return;
-    if (initialProject && initialProject.slug === urlSlug) return;
+    if (!urlSlug) return;
 
     let active = true;
     setLoading(true);
@@ -62,13 +59,15 @@ export default function ProjectDetailClient({ initialProject, initialRelated = [
             .neq('slug', proj.slug);
           if (active) setRelated(pickRelated(proj, all || []));
         }
+      } catch (err) {
+        console.error('Failed to load project:', err);
       } finally {
         if (active) setLoading(false);
       }
     }
     load();
     return () => { active = false; };
-  }, [urlSlug, initialProject]);
+  }, [urlSlug]);
 
   if (loading) {
     return (

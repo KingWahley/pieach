@@ -216,7 +216,7 @@ export default function VacanciesPage() {
       </div>
 
       {/* Stats Row */}
-      <div className="kpi-row" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '18px', marginBottom: '30px' }}>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-[18px] mb-[30px]">
         {[
           { label: 'ACTIVE VACANCIES', value: activeCount },
           { label: 'TOTAL APPLICATIONS', value: applications.length },
@@ -231,7 +231,7 @@ export default function VacanciesPage() {
       </div>
 
       {/* Toolbar */}
-      <div className="toolbar" style={{ background: 'white', padding: '18px', borderRadius: '8px', border: '1px solid var(--stone-dark)', display: 'flex', gap: '15px', marginBottom: '28px', alignItems: 'center' }}>
+      <div className="toolbar flex-wrap" style={{ background: 'white', padding: '14px 18px', borderRadius: '8px', border: '1px solid var(--stone-dark)', display: 'flex', gap: '12px', marginBottom: '28px', alignItems: 'center' }}>
         <div className="search-box" style={{ flex: 1 }}>
           <Icons.search className="w-4 h-4 text-[var(--ink-light)]" />
           <input 
@@ -287,7 +287,7 @@ export default function VacanciesPage() {
       {/* Grid View */}
       {view === 'grid' && !reviewVacancy && (
         <>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '20px', marginBottom: '32px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '20px', marginBottom: '32px' }}>
             {paginatedData.map((vacancy) => {
               const count = applications.filter(app => app.vacancyId === vacancy.id || app.jobId === vacancy.id).length;
               return (
@@ -330,14 +330,7 @@ export default function VacanciesPage() {
       {(view === 'list' || reviewVacancy) && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <div 
-            className="list-container"
-            style={{ 
-              display: 'grid', 
-              gridTemplateColumns: reviewVacancy ? 'minmax(0, 1fr) 400px' : '1fr', 
-              gap: '20px',
-              alignItems: 'start',
-              transition: 'all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1)'
-            }}
+            className={`list-container grid gap-5 items-start transition-all ${reviewVacancy ? 'grid-cols-1 xl:grid-cols-[minmax(0,1fr)_400px]' : 'grid-cols-1'}`}
           >
             <div className="card" style={{ background: 'white', border: '1px solid var(--stone-dark)', borderRadius: '8px', overflow: 'hidden' }}>
               <div className="card-header" style={{ padding: '16px 20px', borderBottom: '1px solid var(--stone)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--cream)' }}>

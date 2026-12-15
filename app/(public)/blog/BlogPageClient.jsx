@@ -41,6 +41,8 @@ function BlogContent({ initialPosts, initialCategories }) {
     ? posts.filter(p => (p.category || '').toLowerCase() === selectedCategory.toLowerCase())
     : posts;
 
+  const featuredPost = posts[0] || null;
+
   return (
     <div className="bg-white text-neutral-900 pt-20">
 
@@ -91,28 +93,29 @@ function BlogContent({ initialPosts, initialCategories }) {
       </div>
 
       {/* 2. Featured Post Hero Banner */}
+      {featuredPost && (
       <section className="bg-[#F9F7F5] border-b border-[#E5DCD3] py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
-            {/* Left Column: Wood Slat Image & Title */}
+            {/* Left Column: Featured Image & Title */}
             <div className="lg:col-span-7 space-y-6">
               <Link
-                href="/blog/future-of-minimalist-living-sustainable-architecture-2026"
+                href={`/blog/${featuredPost.slug}`}
                 className="relative block aspect-[21/10] w-full overflow-hidden bg-neutral-100 border border-brand-brown/10"
               >
                 <div
                   className="absolute inset-0 bg-cover bg-center zoom-effect"
-                  style={{ backgroundImage: "url('/assets/service_mgmt.png')" }}
+                  style={{ backgroundImage: `url('${featuredPost.image || '/assets/service_mgmt.png'}')` }}
                 />
               </Link>
               <div className="space-y-2">
                 <span className="font-sans font-bold text-[10px] tracking-[0.25em] text-brand-gold uppercase block">
-                  PRACTICE / OCTOBER 12, 2026
+                  {featuredPost.category} / {featuredPost.date}
                 </span>
                 <h2 className="font-serif text-2xl sm:text-3xl text-brand-brown font-normal uppercase tracking-wide">
-                  <Link href="/blog/future-of-minimalist-living-sustainable-architecture-2026" className="hover:text-brand-gold transition duration-200">
-                    THE FUTURE OF MINIMALIST DESIGN
+                  <Link href={`/blog/${featuredPost.slug}`} className="hover:text-brand-gold transition duration-200">
+                    {featuredPost.title}
                   </Link>
                 </h2>
               </div>
@@ -131,6 +134,7 @@ function BlogContent({ initialPosts, initialCategories }) {
           </div>
         </div>
       </section>
+      )}
 
       {/* 2. Studio Journal Section */}
       <section className="py-24 bg-white text-neutral-900">
@@ -287,7 +291,7 @@ function BlogContent({ initialPosts, initialCategories }) {
   );
 }
 
-export default function BlogPageClient({ initialPosts, initialCategories }) {
+export default function BlogPageClient({ initialPosts = [], initialCategories = [] }) {
   return (
     <Suspense fallback={<div className="min-h-screen bg-white pt-20" />}>
       <BlogContent initialPosts={initialPosts} initialCategories={initialCategories} />

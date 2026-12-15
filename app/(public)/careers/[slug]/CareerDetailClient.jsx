@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { usePathname } from 'next/navigation';
+import { useUrlSegment } from '@/hooks/useUrlSegment';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase/client';
 import CareerDetailsHeroSection from '@/components/sections/CareerDetailsHeroSection';
@@ -59,18 +59,15 @@ const REQUIRED_SKILLS = [
   },
 ];
 
-export default function CareerDetailClient({ initialJob, initialRelated = [] }) {
-  const pathname = usePathname();
-  const segments = (pathname || '').split('/').filter(Boolean);
-  const urlSlug = segments[1] ? decodeURIComponent(segments[1]) : null;
+export default function CareerDetailClient() {
+  const urlSlug = useUrlSegment(1);
 
-  const [job, setJob] = useState(initialJob);
-  const [relatedJobs, setRelatedJobs] = useState(initialRelated);
-  const [loading, setLoading] = useState(!initialJob);
+  const [job, setJob] = useState(null);
+  const [relatedJobs, setRelatedJobs] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!urlSlug || urlSlug === '_') return;
-    if (initialJob && initialJob.id === urlSlug) return;
+    if (!urlSlug) return;
 
     let active = true;
     setLoading(true);
@@ -92,13 +89,15 @@ export default function CareerDetailClient({ initialJob, initialRelated = [] }) 
             .neq('id', found.id);
           if (active) setRelatedJobs((all || []).slice(0, 2));
         }
+      } catch (err) {
+        console.error('Failed to load vacancy:', err);
       } finally {
         if (active) setLoading(false);
       }
     }
     load();
     return () => { active = false; };
-  }, [urlSlug, initialJob]);
+  }, [urlSlug]);
 
   if (loading) {
     return (

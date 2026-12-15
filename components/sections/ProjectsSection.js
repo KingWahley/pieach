@@ -1,10 +1,11 @@
 // components/sections/ProjectsSection.js
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
+import { supabase } from '@/lib/supabase/client';
 import { ZoomParallax } from '@/components/ui/zoom-parallax';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -13,51 +14,6 @@ import { useGSAP } from '@gsap/react';
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
-
-const DEFAULT_IMAGES = [
-  {
-    src: '/assets/projects/uba_ghana_head_office.jpg',
-    alt: 'uba structure',
-    title: 'UBA Ghana Head Office',
-    description: 'Accra, Ghana',
-  },
-  {
-    src: '/assets/projects/temple_road.jpg',
-    alt: 'Urban cityscape at sunset',
-    title: 'Temple Road',
-    description: 'Ikoyi, Lagos, Nigeria.',
-  },
-  {
-    src: '/assets/projects/meliora_residential_tower.jpg',
-    alt: 'Abstract geometric pattern',
-    title: 'Meliora Residential Tower',
-    description: 'Gerrard Road, Ikoyi, Lagos',
-  },
-  {
-    src: '/assets/projects/west_foster_apartments.jpg',
-    alt: 'Modern architecture building',
-    title: 'West Foster Apartments',
-    description: 'Ikoyi, Lagos, Nigeria',
-  },
-  {
-    src: '/assets/projects/the_sphere.jpg',
-    alt: 'Mountain landscape',
-    title: 'The Sphere',
-    description: 'Victoria Island, Lagos, Nigeria',
-  },
-  {
-    src: '/assets/projects/falomo_shopping_center.jpg',
-    alt: 'Minimalist design elements',
-    title: 'Falomo Shopping Center',
-    description: 'Ikoyi, Lagos State, Nigeria',
-  },
-  {
-    src: '/assets/projects/abeokuta_shopping_centre.jpg',
-    alt: 'Ocean waves and beach',
-    title: 'Abeokuta Shopping Centre',
-    description: 'Abeokuta, Ogun State, Nigeria.',
-  },
-];
 
 function MobileProjectsShowcase({ images }) {
   const containerRef = useRef(null);
@@ -180,16 +136,33 @@ function MobileProjectsShowcase({ images }) {
   );
 }
 
-export default function ProjectsSection({ projects = [] }) {
-  const displayImages = projects.length > 0
-    ? projects.map(p => ({
-        src: p.image,
-        alt: p.title,
-        title: p.title,
-        description: p.location,
-        slug: p.slug
-      })).slice(0, 7)
-    : DEFAULT_IMAGES;
+export default function ProjectsSection({ projects: initialProjects = [] }) {
+  const [liveProjects, setLiveProjects] = useState(initialProjects);
+
+  useEffect(() => {
+    let active = true;
+    supabase
+      .from('projects')
+      .select('id, title, slug, image, location, status')
+      .neq('status', 'Draft')
+      .order('created_at', { ascending: false })
+      .limit(7)
+      .then(({ data }) => {
+        if (active && data && data.length > 0) {
+          setLiveProjects(data);
+        }
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
+
+  const displayImages = liveProjects.map(p => ({
+    src: p.image,
+    alt: p.title,
+    title: p.title,
+    description: p.location,
+    slug: p.slug
+  })).slice(0, 7);
 
   return (
     <section id="projects" className="bg-[#090d12] text-white">
@@ -212,14 +185,18 @@ export default function ProjectsSection({ projects = [] }) {
       </div>
 
       {/* Desktop version */}
-      <div className="hidden md:block">
-        <ZoomParallax images={displayImages} />
-      </div>
+      {displayImages.length > 0 && (
+        <div className="hidden md:block">
+          <ZoomParallax images={displayImages} />
+        </div>
+      )}
 
       {/* Mobile version */}
-      <div className="block md:hidden">
-        <MobileProjectsShowcase images={displayImages} />
-      </div>
+      {displayImages.length > 0 && (
+        <div className="block md:hidden">
+          <MobileProjectsShowcase images={displayImages} />
+        </div>
+      )}
     </section>
   );
 }

@@ -6,20 +6,8 @@ import ProjectsSection from "@/components/sections/ProjectsSection";
 import ClientsSection from "@/components/sections/ClientsSection";
 import BlogSection from "@/components/sections/BlogSection";
 import CTASection from "@/components/sections/CTASection";
-import { createServerClient } from "@/lib/supabase/server";
 
-
-export default async function Home() {
-  const supabase = createServerClient();
-
-  // Fetch published blog posts
-  const { data: posts } = await supabase
-    .from('blog_posts')
-    .select('*')
-    .eq('status', 'published')
-    .order('created_at', { ascending: false })
-    .limit(3);
-
+export default function Home() {
   return (
     <>
       <HeroSection />
@@ -27,7 +15,7 @@ export default async function Home() {
       <ServicesSection />
       <ProjectsSection />
       <ClientsSection />
-      <BlogSection posts={posts || []} />
+      <BlogSection />
       <CTASection />
     </>
   );

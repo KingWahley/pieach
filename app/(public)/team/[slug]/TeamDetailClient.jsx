@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { usePathname } from 'next/navigation';
+import { useUrlSegment } from '@/hooks/useUrlSegment';
 import Link from 'next/link';
 import Image from 'next/image';
 import { supabase } from '@/lib/supabase/client';
@@ -66,18 +66,15 @@ const DETAIL_VALUES = [
   }
 ];
 
-export default function TeamDetailClient({ initialMember, initialMembers = [] }) {
-  const pathname = usePathname();
-  const segments = (pathname || '').split('/').filter(Boolean);
-  const urlSlug = segments[1] ? decodeURIComponent(segments[1]) : null;
+export default function TeamDetailClient() {
+  const urlSlug = useUrlSegment(1);
 
-  const [member, setMember] = useState(initialMember);
-  const [allMembers, setAllMembers] = useState(initialMembers);
-  const [loading, setLoading] = useState(!initialMember);
+  const [member, setMember] = useState(null);
+  const [allMembers, setAllMembers] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!urlSlug || urlSlug === '_') return;
-    if (initialMember && initialMember.slug === urlSlug) return;
+    if (!urlSlug) return;
 
     let active = true;
     setLoading(true);
@@ -89,11 +86,11 @@ export default function TeamDetailClient({ initialMember, initialMembers = [] })
         ]);
         if (!active) return;
         const status = (m?.gender || 'active').toLowerCase();
-        if (!m || status === 'archived' || status === 'inactive') {
-          setMember(null);
-        } else {
+        if (m && status !== 'archived' && status !== 'inactive') {
           setMember(m);
           document.title = `${m.name} | ${m.role} | PIEACH Limited`;
+        } else {
+          setMember(null);
         }
         if (list) {
           setAllMembers(
@@ -109,13 +106,15 @@ export default function TeamDetailClient({ initialMember, initialMembers = [] })
               }))
           );
         }
+      } catch (err) {
+        console.error('Failed to load team member:', err);
       } finally {
         if (active) setLoading(false);
       }
     }
     load();
     return () => { active = false; };
-  }, [urlSlug, initialMember]);
+  }, [urlSlug]);
 
   if (loading) {
     return (

@@ -2,7 +2,8 @@
 
 import React, { useEffect, useState, useMemo, useRef } from 'react';
 import Link from 'next/link';
-import { useParams, usePathname, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
+import { useUrlSegment } from '@/hooks/useUrlSegment';
 import DashboardLayout from '@/components/layout/DashboardLayout';
 import ProjectForm from '@/components/projects/form/ProjectForm';
 import { useStore } from '@/hooks/useStore';
@@ -12,10 +13,7 @@ import UnsavedChangesModal from '@/components/modals/UnsavedChangesModal';
 import SuccessModal from '@/components/modals/SuccessModal';
 
 export default function EditProjectClient() {
-  const params = useParams();
-  const pathname = usePathname();
-  const pathSegments = (pathname || '').split('/').filter(Boolean);
-  const id = (pathSegments[2] && pathSegments[2] !== '_') ? decodeURIComponent(pathSegments[2]) : params?.id;
+  const id = useUrlSegment(2);
 
   const router = useRouter();
   const { data, getItemById, updateItem } = useStore(projectsStore);

@@ -154,10 +154,10 @@ export default function CalendarPage() {
       <div className="flex flex-col lg:flex-row gap-6">
         {/* Main Calendar Area */}
         <div className="flex-1 flex flex-col min-w-0">
-          <div className="bg-white rounded-t border border-[rgba(0,0,0,0.05)] border-b-0 p-4 flex justify-between items-center">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+          <div className="bg-white rounded-t border border-[rgba(0,0,0,0.05)] border-b-0 p-4 flex flex-wrap justify-between items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <h2 className="text-[11px] uppercase tracking-widest font-bold text-[var(--ink-light)]">Calendar View</h2>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderLeft: '1px solid var(--stone)', paddingLeft: '14px' }}>
+              <div className="flex items-center gap-2 sm:border-l sm:border-[var(--stone)] sm:pl-3.5">
                 <button 
                   onClick={goToPrevAppointment}
                   className="secondary-btn"

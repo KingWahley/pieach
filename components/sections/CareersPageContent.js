@@ -190,15 +190,12 @@ export default function CareersPageContent({ vacancies = [] }) {
   const lifeRef = useRef(null);
   const quotesRef = useRef(null);
 
-  const activeVacancies =
-    liveVacancies.length > 0
-      ? liveVacancies.map((v) => ({
-          slug: v.id,
-          title: v.title,
-          type: `${v.location.toUpperCase()} — ${v.type.toUpperCase()}`,
-          description: v.description,
-        }))
-      : CAREERS_LIST;
+  const activeVacancies = liveVacancies.map((v) => ({
+    slug: v.id,
+    title: v.title,
+    type: `${(v.location || '').toUpperCase()} — ${(v.type || '').toUpperCase()}`,
+    description: v.description,
+  }));
 
   // 1. Studio Spirit Section (Converging slide)
   useGSAP(
@@ -353,7 +350,7 @@ export default function CareersPageContent({ vacancies = [] }) {
           "-=0.6",
         );
     },
-    { scope: rolesRef },
+    { dependencies: [activeVacancies.length], scope: rolesRef },
   );
 
   // 5. Selection Journey Section (Horizontal timeline)

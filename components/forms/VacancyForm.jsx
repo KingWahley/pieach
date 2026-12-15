@@ -111,9 +111,9 @@ export default function VacancyForm({ initialData, onSave, onCancel, isNew = fal
           </span>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', padding: '16px' }}>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 p-4">
           {/* Job Title */}
-          <div style={{ gridColumn: '1 / -1' }}>
+          <div className="col-span-full">
             <label style={labelStyle}>JOB TITLE</label>
             <input 
               type="text" 
@@ -173,7 +173,7 @@ export default function VacancyForm({ initialData, onSave, onCancel, isNew = fal
           </div>
 
           {/* Job Description */}
-          <div style={{ gridColumn: '1 / -1' }}>
+          <div className="col-span-full">
             <label style={labelStyle}>JOB DESCRIPTION</label>
             <textarea 
               placeholder="Describe the role, responsibilities, and expectations."
@@ -184,12 +184,12 @@ export default function VacancyForm({ initialData, onSave, onCancel, isNew = fal
           </div>
 
           {/* Skills Section */}
-          <div style={{ gridColumn: '1 / -1' }}>
+          <div className="col-span-full">
             <label style={labelStyle}>SKILLS</label>
             
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {formData.skills.map((skill, index) => (
-                <div key={index} style={{ border: '1px dashed var(--stone-dark)', background: '#FCFAF6', borderRadius: '6px', padding: '12px', display: 'grid', gridTemplateColumns: '240px 1fr auto', gap: '10px', alignItems: 'start' }}>
+                <div key={index} className="grid grid-cols-1 md:grid-cols-[240px_1fr_auto] gap-2.5 items-start" style={{ border: '1px dashed var(--stone-dark)', background: '#FCFAF6', borderRadius: '6px', padding: '12px' }}>
                   <input 
                     type="text" 
                     placeholder="Skill Title"

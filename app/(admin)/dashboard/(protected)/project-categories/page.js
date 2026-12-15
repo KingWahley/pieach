@@ -106,7 +106,7 @@ export default function ProjectCategoriesPage() {
         </button>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginBottom: '16px' }}>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
         <div className="kpi-card">
           <div className="kpi-value">{data.length}</div>
           <div className="kpi-label">Total Categories</div>
@@ -142,7 +142,7 @@ export default function ProjectCategoriesPage() {
         )}
       </SearchToolbar>
 
-      <div style={{ display: 'grid', gridTemplateColumns: isFormOpen ? '360px 1fr' : '1fr', gap: '18px', alignItems: 'start', transition: 'grid-template-columns 0.3s cubic-bezier(0.25, 0.8, 0.25, 1)' }}>
+      <div className={`grid gap-[18px] items-start transition-all ${isFormOpen ? 'grid-cols-1 lg:grid-cols-[360px_1fr]' : 'grid-cols-1'}`}>
         {/* Form Card */}
         {isFormOpen && (
           <div className="card">

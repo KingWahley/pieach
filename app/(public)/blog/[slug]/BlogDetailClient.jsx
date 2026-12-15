@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { usePathname } from 'next/navigation';
+import { useUrlSegment } from '@/hooks/useUrlSegment';
 import Link from 'next/link';
 import Image from 'next/image';
 import { supabase } from '@/lib/supabase/client';
@@ -17,36 +17,35 @@ const formatBlogContent = (content) => {
     .join('');
 };
 
-export default function BlogDetailClient({ initialPost }) {
-  const pathname = usePathname();
-  const segments = (pathname || '').split('/').filter(Boolean);
-  const urlSlug = segments[1] ? decodeURIComponent(segments[1]) : null;
+export default function BlogDetailClient() {
+  const urlSlug = useUrlSegment(1);
 
-  const [post, setPost] = useState(initialPost);
-  const [loading, setLoading] = useState(!initialPost);
+  const [post, setPost] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!urlSlug || urlSlug === '_') return;
-    if (initialPost && initialPost.slug === urlSlug) return;
+    if (!urlSlug) return;
 
     let active = true;
     setLoading(true);
-    supabase
-      .from('blog_posts')
-      .select('*')
-      .eq('slug', urlSlug)
-      .maybeSingle()
-      .then(({ data }) => {
+    (async () => {
+      try {
+        const { data } = await supabase
+          .from('blog_posts')
+          .select('*')
+          .eq('slug', urlSlug)
+          .maybeSingle();
         if (!active) return;
         setPost(data || null);
         if (data?.title) document.title = `${data.title} | PIEACH Blog`;
-        setLoading(false);
-      })
-      .catch(() => {
+      } catch (err) {
+        console.error('Failed to load article:', err);
+      } finally {
         if (active) setLoading(false);
-      });
+      }
+    })();
     return () => { active = false; };
-  }, [urlSlug, initialPost]);
+  }, [urlSlug]);
 
   if (loading) {
     return (

@@ -20,12 +20,15 @@ import { useUnsavedChanges } from '@/lib/unsavedChangesContext';
 import UnsavedChangesModal from '@/components/modals/UnsavedChangesModal';
 import ConfirmationModal from '@/components/modals/ConfirmationModal';
 
-export default function Sidebar() {
+export default function Sidebar({ isMobileOpen = false, onCloseMobile }) {
   const pathname = usePathname();
   const router = useRouter();
   const [openGroups, setOpenGroups] = useState({});
   const sidebarRef = useRef(null);
   const [isCollapsed, setIsCollapsed] = useState(false);
+
+  // When open as a mobile drawer, never render in collapsed icon-only mode
+  const effectiveCollapsed = isCollapsed && !isMobileOpen;
 
   // Unsaved changes guard
   const { isDirty, onSaveAsDraft, clearForm } = useUnsavedChanges();
@@ -37,8 +40,10 @@ export default function Sidebar() {
     if (isDirty && href && href !== pathname) {
       e.preventDefault();
       setPendingHref(href);
+    } else if (onCloseMobile) {
+      onCloseMobile();
     }
-  }, [isDirty, pathname]);
+  }, [isDirty, pathname, onCloseMobile]);
 
   const handleStay = () => setPendingHref(null);
 
@@ -165,7 +170,7 @@ export default function Sidebar() {
   const renderNavGroup = (items, sectionLabel) => {
     return (
       <div className="sidebar-section">
-        {sectionLabel && !isCollapsed && <div className="sidebar-label">{sectionLabel}</div>}
+        {sectionLabel && !effectiveCollapsed && <div className="sidebar-label">{sectionLabel}</div>}
         {items.map((item) => {
           const Icon = Icons[item.icon];
           const isActive = pathname === item.href;
@@ -175,20 +180,20 @@ export default function Sidebar() {
 
           if (hasSubmenu) {
             return (
-              <div key={item.label} className={`nav-group ${effectiveOpen && !isCollapsed ? 'open' : ''}`}>
+              <div key={item.label} className={`nav-group ${effectiveOpen && !effectiveCollapsed ? 'open' : ''}`}>
                 <button
                   type="button"
                   className={`nav-item nav-parent ${isSubmenuActive ? 'active' : ''}`}
-                  onClick={() => !isCollapsed && toggleGroup(item.label, effectiveOpen)}
-                  aria-expanded={effectiveOpen && !isCollapsed}
-                  title={isCollapsed ? item.label : undefined}
+                  onClick={() => !effectiveCollapsed && toggleGroup(item.label, effectiveOpen)}
+                  aria-expanded={effectiveOpen && !effectiveCollapsed}
+                  title={effectiveCollapsed ? item.label : undefined}
                 >
                   {Icon && <Icon className="nav-icon" />}
-                  {!isCollapsed && <span className="nav-label">{item.label}</span>}
-                  {getDynamicBadge(item.label, item.badge) && !isCollapsed && <span className="nav-badge">{getDynamicBadge(item.label, item.badge)}</span>}
-                  {!isCollapsed && <span className="nav-chevron">⌄</span>}
+                  {!effectiveCollapsed && <span className="nav-label">{item.label}</span>}
+                  {getDynamicBadge(item.label, item.badge) && !effectiveCollapsed && <span className="nav-badge">{getDynamicBadge(item.label, item.badge)}</span>}
+                  {!effectiveCollapsed && <span className="nav-chevron">⌄</span>}
                 </button>
-                {effectiveOpen && !isCollapsed && (
+                {effectiveOpen && !effectiveCollapsed && (
                   <div className="submenu" style={{ display: 'flex' }}>
                     {item.submenu.map((sub) => (
                       <Link
@@ -211,7 +216,7 @@ export default function Sidebar() {
               key={item.label} 
               href={item.href || '#'} 
               className={`nav-item ${isActive ? 'active' : ''} ${item.isLogout ? 'logout-item' : ''}`}
-              title={isCollapsed ? item.label : undefined}
+              title={effectiveCollapsed ? item.label : undefined}
               onClick={(e) => {
                 if (item.isLogout) {
                   e.preventDefault();
@@ -222,8 +227,8 @@ export default function Sidebar() {
               }}
             >
               {Icon && <Icon className="nav-icon" />}
-              {!isCollapsed && <span className="nav-label">{item.label}</span>}
-              {getDynamicBadge(item.label, item.badge) && !isCollapsed && <span className="nav-badge">{getDynamicBadge(item.label, item.badge)}</span>}
+              {!effectiveCollapsed && <span className="nav-label">{item.label}</span>}
+              {getDynamicBadge(item.label, item.badge) && !effectiveCollapsed && <span className="nav-badge">{getDynamicBadge(item.label, item.badge)}</span>}
             </Link>
           );
         })}
@@ -233,7 +238,7 @@ export default function Sidebar() {
 
   return (
     <>
-      <aside className={`sidebar ${isCollapsed ? 'collapsed' : ''}`} data-lenis-prevent ref={sidebarRef}>
+      <aside className={`sidebar ${effectiveCollapsed ? 'collapsed' : ''} ${isMobileOpen ? 'mobile-open' : ''}`} data-lenis-prevent ref={sidebarRef}>
         <div className="sidebar-inner">
           <div className="sidebar-logo">
             <Link href="/dashboard" className="flex items-center gap-3" style={{ textDecoration: 'none', flex: 1, minWidth: 0 }} onClick={(e) => handleNavClick(e, '/dashboard')}>
@@ -244,7 +249,7 @@ export default function Sidebar() {
                   style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: '4px' }} 
                 />
               </div>
-              {!isCollapsed && (
+              {!effectiveCollapsed && (
                 <div>
                   <div className="logo-name">Pieach</div>
                   <div className="logo-sub">Admin CMS</div>
@@ -254,11 +259,25 @@ export default function Sidebar() {
             <button
               type="button"
               onClick={toggleCollapse}
-              className="sidebar-toggle-btn"
-              title={isCollapsed ? "Expand Sidebar" : "Minimize Sidebar"}
+              className="sidebar-toggle-btn desktop-only-toggle"
+              title={effectiveCollapsed ? "Expand Sidebar" : "Minimize Sidebar"}
             >
-              {isCollapsed ? <Icons.chevronRight className="w-4 h-4" /> : <Icons.chevronLeft className="w-4 h-4" />}
+              {effectiveCollapsed ? <Icons.chevronRight className="w-4 h-4" /> : <Icons.chevronLeft className="w-4 h-4" />}
             </button>
+            {onCloseMobile && (
+              <button
+                type="button"
+                onClick={onCloseMobile}
+                className="sidebar-toggle-btn mobile-only-close"
+                aria-label="Close navigation menu"
+                title="Close Menu"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            )}
           </div>
 
           {renderNavGroup(MAIN_NAV, 'Main')}
@@ -269,7 +288,7 @@ export default function Sidebar() {
 
           <div className="sidebar-footer">
             <div className="avatar-circle">AD</div>
-            {!isCollapsed && (
+            {!effectiveCollapsed && (
               <div>
                 <div className="avatar-name">Admin</div>
                 <div className="avatar-role">Super Admin</div>

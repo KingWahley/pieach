@@ -12,8 +12,8 @@ export default function TeamBasicFields({
   errors 
 }) {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: '1fr 320px', gap: '30px', alignItems: 'start' }}>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '20px' }}>
+    <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6 lg:gap-[30px] items-start">
+      <div className="grid grid-cols-1 gap-5">
         <div className="form-group">
           <label>Title</label>
           <select 

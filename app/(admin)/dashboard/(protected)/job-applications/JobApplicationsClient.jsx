@@ -322,7 +322,7 @@ export default function JobApplicationsClient() {
         </button>
       </div>
 
-      <div className="kpi-row" style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '18px', marginBottom: '30px' }}>
+      <div className="kpi-row mb-[30px]">
         {stats.map((stat, i) => (
           <div key={i} className="kpi-card" style={{ background: 'white', border: '1px solid var(--stone-dark)', borderTop: '3px solid var(--gold)', borderRadius: '6px', padding: '18px', textAlign: 'left', transition: 'transform 0.2s ease', cursor: 'default' }}>
             <div style={{ fontSize: '28px', fontWeight: 'bold', color: 'var(--burgundy)', marginBottom: '6px', lineHeight: 1 }}>{stat.value}</div>
@@ -331,7 +331,7 @@ export default function JobApplicationsClient() {
         ))}
       </div>
 
-      <div className="toolbar" style={{ background: 'white', padding: '18px', borderRadius: '8px', border: '1px solid var(--stone-dark)', display: 'flex', gap: '15px', marginBottom: '28px', alignItems: 'center' }}>
+      <div className="toolbar flex-wrap" style={{ background: 'white', padding: '14px 18px', borderRadius: '8px', border: '1px solid var(--stone-dark)', display: 'flex', gap: '12px', marginBottom: '28px', alignItems: 'center' }}>
         <div className="search-box" style={{ flex: 1 }}>
           <Icons.search className="w-4 h-4 text-[var(--ink-light)]" />
           <input 
@@ -402,14 +402,7 @@ export default function JobApplicationsClient() {
       </div>
 
       <div 
-        className="list-container"
-        style={{ 
-          display: 'grid', 
-          gridTemplateColumns: reviewApp ? 'minmax(0, 1fr) 400px' : '1fr', 
-          gap: '20px',
-          alignItems: 'start',
-          transition: 'all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1)'
-        }}
+        className={`list-container grid gap-5 items-start transition-all ${reviewApp ? 'grid-cols-1 xl:grid-cols-[minmax(0,1fr)_400px]' : 'grid-cols-1'}`}
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <div className="card" style={{ background: 'white', border: '1px solid var(--stone-dark)', borderRadius: '8px', overflow: 'hidden' }}>

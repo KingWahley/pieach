@@ -144,8 +144,8 @@ export default function AppointmentReviewPanel({
           <div className="space-y-6">
             <section>
               <h3 className="text-[11px] uppercase tracking-wider text-[var(--ink-light)] font-bold mb-3 border-b border-[rgba(0,0,0,0.05)] pb-1">Request Details</h3>
-              <div className="grid grid-cols-2 gap-4 text-sm">
-                <div className="col-span-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                <div className="sm:col-span-2">
                   <div className="text-[10px] text-[var(--ink-light)] mb-1">Service Requested</div>
                   <div className="font-bold text-[var(--burgundy)]">{appointment.service}</div>
                 </div>
@@ -170,7 +170,7 @@ export default function AppointmentReviewPanel({
                   </div>
                 )}
                 {parsed.location && (
-                  <div className="col-span-2">
+                  <div className="sm:col-span-2">
                     <div className="text-[10px] text-[var(--ink-light)] mb-1">Project Location</div>
                     <div className="font-bold">{parsed.location}</div>
                   </div>

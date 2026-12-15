@@ -196,8 +196,8 @@ export default function ProjectsPage() {
             <span style={{ fontSize: '11px', fontWeight: 'bold', color: 'var(--burgundy)', textTransform: 'uppercase', letterSpacing: '0.07em' }}>List View</span>
             <Link href="/dashboard/project-categories" style={{ fontSize: '10px', color: 'var(--gold-dark)', textDecoration: 'underline' }}>Manage categories →</Link>
           </div>
-          <div style={{ background: 'var(--white)', overflow: 'hidden' }}>
-            <table className="project-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
+          <div className="table-responsive" style={{ background: 'var(--white)' }}>
+            <table className="project-table" style={{ width: '100%', borderCollapse: 'collapse', minWidth: '720px' }}>
               <thead>
                 <tr>
                   <th style={{ width: '40px', padding: '13px 16px', borderBottom: '1px solid var(--stone-dark)' }}>
@@ -297,7 +297,7 @@ export default function ProjectsPage() {
         </div>
       ) : (
         <>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '14px', marginBottom: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '14px', marginBottom: '24px' }}>
             {paginatedData.map((project) => (
               <div key={project.id} style={{ border: '1px solid var(--stone-dark)', borderRadius: '8px', background: 'var(--white)', overflow: 'hidden', position: 'relative' }}>
                 {/* Selection Checkbox Overlay */}

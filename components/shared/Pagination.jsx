@@ -16,10 +16,10 @@ export default function Pagination({
   const endItem = Math.min(currentPage * pageSize, totalItems);
 
   return (
-    <div className="flex items-center justify-between px-6 py-4 border-t border-[#DDD5C8] bg-white sticky bottom-0 z-10 shadow-[0_-2px_10px_rgba(0,0,0,0.03)]">
-      <div className="flex items-center text-[11px] text-[#9A8C82]">
-        Showing <span className="font-bold text-[#32171B] ml-1 mr-1">{startItem}</span> to <span className="font-bold text-[#32171B] ml-1 mr-1">{endItem}</span> of <span className="font-bold text-[#32171B] ml-1 mr-1">{totalItems}</span> results
-        <span className="ml-4 pl-4 border-l border-[#DDD5C8] font-medium text-[#32171B]">Page {currentPage} of {totalPages}</span>
+    <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 sm:px-6 py-3 sm:py-4 border-t border-[#DDD5C8] bg-white sticky bottom-0 z-10 shadow-[0_-2px_10px_rgba(0,0,0,0.03)]">
+      <div className="flex flex-wrap items-center justify-center sm:justify-start text-[11px] text-[#9A8C82] gap-y-1">
+        <span>Showing <span className="font-bold text-[#32171B] ml-1 mr-1">{startItem}</span> to <span className="font-bold text-[#32171B] ml-1 mr-1">{endItem}</span> of <span className="font-bold text-[#32171B] ml-1 mr-1">{totalItems}</span> results</span>
+        <span className="ml-3 pl-3 sm:ml-4 sm:pl-4 border-l border-[#DDD5C8] font-medium text-[#32171B]">Page {currentPage} of {totalPages}</span>
       </div>
       
       <div className="flex items-center gap-2">

@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { useRouter, useParams, usePathname } from 'next/navigation';
+import { useRouter } from 'next/navigation';
+import { useUrlSegment } from '@/hooks/useUrlSegment';
 import DashboardLayout from '@/components/layout/DashboardLayout';
 import BlogForm from '@/components/forms/BlogForm';
 import { useStore } from '@/hooks/useStore';
@@ -12,10 +13,7 @@ import UnsavedChangesModal from '@/components/modals/UnsavedChangesModal';
 import SuccessModal from '@/components/modals/SuccessModal';
 
 export default function EditBlogClient() {
-  const params = useParams();
-  const pathname = usePathname();
-  const pathSegments = (pathname || '').split('/').filter(Boolean);
-  const id = (pathSegments[2] && pathSegments[2] !== '_') ? decodeURIComponent(pathSegments[2]) : params?.id;
+  const id = useUrlSegment(2);
 
   const router = useRouter();
   const { data, updateItem } = useStore(blogStore);

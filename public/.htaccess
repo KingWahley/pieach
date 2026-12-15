@@ -1,6 +1,15 @@
 Options -Indexes
 RewriteEngine On
 
+# Prevent browsers and proxies from caching HTML pages, RSC payloads, and API responses
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|htm|txt|json|php)$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+</IfModule>
+
 # Block direct web access to PHP secrets/config files
 <FilesMatch "^(config\.php|config\.example\.php)$">
   Require all denied
@@ -11,33 +20,61 @@ RewriteRule ^api/upload/?$ /api/upload.php [L,QSA]
 RewriteRule ^api/signed-url/?$ /api/signed-url.php [L,QSA]
 RewriteRule ^api/appointments/notify/?$ /api/appointments/notify.php [L,QSA]
 
+# Dynamic Admin Edit routes (always route to live "_" template, even if old folders remain)
+RewriteCond %{REQUEST_URI} !^/dashboard/projects/_/edit(/|$)
+RewriteRule ^dashboard/projects/[^/]+/edit/(.+)$ /dashboard/projects/_/edit/$1 [L]
+RewriteCond %{REQUEST_URI} !^/dashboard/projects/_/edit(/|$)
+RewriteRule ^dashboard/projects/[^/]+/edit/?$ /dashboard/projects/_/edit/index.html [L]
+
+RewriteCond %{REQUEST_URI} !^/dashboard/blog/_/edit(/|$)
+RewriteRule ^dashboard/blog/[^/]+/edit/(.+)$ /dashboard/blog/_/edit/$1 [L]
+RewriteCond %{REQUEST_URI} !^/dashboard/blog/_/edit(/|$)
+RewriteRule ^dashboard/blog/[^/]+/edit/?$ /dashboard/blog/_/edit/index.html [L]
+
+RewriteCond %{REQUEST_URI} !^/dashboard/team/_/edit(/|$)
+RewriteRule ^dashboard/team/[^/]+/edit/(.+)$ /dashboard/team/_/edit/$1 [L]
+RewriteCond %{REQUEST_URI} !^/dashboard/team/_/edit(/|$)
+RewriteRule ^dashboard/team/[^/]+/edit/?$ /dashboard/team/_/edit/index.html [L]
+
+# Dynamic Public Detail routes (exclude list page's index.*, __next*, preview, and _)
+RewriteCond %{REQUEST_URI} !^/projects/(_|preview|index\.|__next)
+RewriteRule ^projects/[^/]+/(.+)$ /projects/_/$1 [L]
+RewriteCond %{REQUEST_URI} !^/projects/(_|preview|index\.|__next)
+RewriteRule ^projects/[^/]+/?$ /projects/_/index.html [L]
+
+RewriteCond %{REQUEST_URI} !^/blog/(_|index\.|__next)
+RewriteRule ^blog/[^/]+/(.+)$ /blog/_/$1 [L]
+RewriteCond %{REQUEST_URI} !^/blog/(_|index\.|__next)
+RewriteRule ^blog/[^/]+/?$ /blog/_/index.html [L]
+
+RewriteCond %{REQUEST_URI} !^/team/(_|preview|index\.|__next)
+RewriteRule ^team/[^/]+/(.+)$ /team/_/$1 [L]
+RewriteCond %{REQUEST_URI} !^/team/(_|preview|index\.|__next)
+RewriteRule ^team/[^/]+/?$ /team/_/index.html [L]
+
+RewriteCond %{REQUEST_URI} !^/careers/(_|index\.|__next)
+RewriteRule ^careers/[^/]+/(.+)$ /careers/_/$1 [L]
+RewriteCond %{REQUEST_URI} !^/careers/(_|index\.|__next)
+RewriteRule ^careers/[^/]+/?$ /careers/_/index.html [L]
+
+# Map Next.js 16 dot-separated RSC segment requests (__next.a.b.c.txt) to slash-separated files (__next.a/b/c.txt)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*__next\.[^/.]+)\.([^/.]+)\.([^/.]+)\.([^/.]+)\.([^/.]+)\.([^/.]+)\.([^/.]+)\.txt$ /$1/$2/$3/$4/$5/$6/$7.txt [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*__next\.[^/.]+)\.([^/.]+)\.([^/.]+)\.([^/.]+)\.([^/.]+)\.([^/.]+)\.txt$ /$1/$2/$3/$4/$5/$6.txt [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*__next\.[^/.]+)\.([^/.]+)\.([^/.]+)\.([^/.]+)\.([^/.]+)\.txt$ /$1/$2/$3/$4/$5.txt [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*__next\.[^/.]+)\.([^/.]+)\.([^/.]+)\.([^/.]+)\.txt$ /$1/$2/$3/$4.txt [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*__next\.[^/.]+)\.([^/.]+)\.([^/.]+)\.txt$ /$1/$2/$3.txt [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*__next\.[^/.]+)\.([^/.]+)\.txt$ /$1/$2.txt [L]
+
 # Serve existing files and directories directly
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
-
-# Dynamic Admin Edit routes (handle any existing or newly created ID)
-RewriteRule ^dashboard/projects/[^/]+/edit/(.+)$ /dashboard/projects/_/edit/$1 [L]
-RewriteRule ^dashboard/projects/[^/]+/edit/?$ /dashboard/projects/_/edit/index.html [L]
-
-RewriteRule ^dashboard/blog/[^/]+/edit/(.+)$ /dashboard/blog/_/edit/$1 [L]
-RewriteRule ^dashboard/blog/[^/]+/edit/?$ /dashboard/blog/_/edit/index.html [L]
-
-RewriteRule ^dashboard/team/[^/]+/edit/(.+)$ /dashboard/team/_/edit/$1 [L]
-RewriteRule ^dashboard/team/[^/]+/edit/?$ /dashboard/team/_/edit/index.html [L]
-
-# Dynamic Public Detail routes (fallback for newly created items not pre-rendered at build time)
-RewriteRule ^projects/[^/]+/(.+)$ /projects/_/$1 [L]
-RewriteRule ^projects/[^/]+/?$ /projects/_/index.html [L]
-
-RewriteRule ^blog/[^/]+/(.+)$ /blog/_/$1 [L]
-RewriteRule ^blog/[^/]+/?$ /blog/_/index.html [L]
-
-RewriteRule ^team/[^/]+/(.+)$ /team/_/$1 [L]
-RewriteRule ^team/[^/]+/?$ /team/_/index.html [L]
-
-RewriteRule ^careers/[^/]+/(.+)$ /careers/_/$1 [L]
-RewriteRule ^careers/[^/]+/?$ /careers/_/index.html [L]
 
 # Custom 404 page
 ErrorDocument 404 /404.html

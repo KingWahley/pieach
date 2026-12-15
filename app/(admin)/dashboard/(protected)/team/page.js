@@ -259,7 +259,7 @@ export default function TeamPage() {
       </div>
 
       {/* KPI Stats Row - Updated to 3 cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', marginBottom: '32px' }}>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
         {stats.map((stat, idx) => (
           <div key={idx} style={{ 
             background: 'var(--white)', 
@@ -291,7 +291,7 @@ export default function TeamPage() {
         boxShadow: '0 2px 4px rgba(0,0,0,0.02)'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-          <div className="search-box" style={{ flex: '1', minWidth: '300px' }}>
+          <div className="search-box" style={{ flex: '1 1 220px', minWidth: 0 }}>
             <Icons.search className="w-4 h-4 text-[var(--ink-light)]" />
             <input 
               type="text" 
@@ -302,7 +302,7 @@ export default function TeamPage() {
             />
           </div>
           
-          <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+          <div className="flex flex-wrap gap-2 sm:gap-3 items-center w-full sm:w-auto">
             {selectedIds.length > 0 && (
               <button 
                 onClick={handleBulkDeleteClick}
@@ -378,7 +378,8 @@ export default function TeamPage() {
         </div>
       ) : view === 'list' ? (
         <div style={{ background: 'var(--white)', border: '1.5px solid var(--stone)', borderRadius: '0 0 8px 8px', overflow: 'hidden', marginBottom: '24px' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+          <div className="table-responsive">
+          <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: '760px' }}>
             <thead>
               <tr style={{ borderBottom: '1.5px solid var(--stone)' }}>
                 <th style={{ width: '40px', padding: '14px 20px' }}>
@@ -458,6 +459,7 @@ export default function TeamPage() {
               ))}
             </tbody>
           </table>
+          </div>
           <Pagination 
             currentPage={currentPage}
             totalPages={totalPages}
@@ -468,7 +470,7 @@ export default function TeamPage() {
         </div>
       ) : (
         <>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '24px', marginBottom: '24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))', gap: '20px', marginBottom: '24px' }}>
             {paginatedData.map((member) => (
               <div key={member.id} className="team-card-p" style={{ background: 'var(--white)', border: '1.5px solid var(--stone)', borderRadius: '10px', overflow: 'hidden', cursor: 'pointer', position: 'relative' }} onClick={() => handlePreview(member)}>
                 {/* Selection Checkbox Overlay */}

@@ -1,11 +1,38 @@
-import Link from "next/link";
-import { BLOG_POSTS } from "@/lib/constants";
+'use client';
 
-export default function BlogSection() {
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { supabase } from "@/lib/supabase/client";
+
+export default function BlogSection({ posts: initialPosts }) {
+  const [posts, setPosts] = useState(initialPosts || []);
+  const [loading, setLoading] = useState(!initialPosts || initialPosts.length === 0);
+
+  useEffect(() => {
+    let active = true;
+    supabase
+      .from('blog_posts')
+      .select('*')
+      .eq('status', 'published')
+      .order('created_at', { ascending: false })
+      .limit(3)
+      .then(({ data }) => {
+        if (!active) return;
+        if (data) setPosts(data);
+        setLoading(false);
+      })
+      .catch(() => {
+        if (active) setLoading(false);
+      });
+    return () => { active = false; };
+  }, []);
+
+  if (!loading && posts.length === 0) return null;
+
   return (
     <section className="bg-white text-neutral-900 py-20 lg:py-28 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        
+
         {/* Header Row */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div>
@@ -32,12 +59,11 @@ export default function BlogSection() {
 
         {/* Blog Post Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
-          {BLOG_POSTS.map((post) => (
+          {posts.map((post) => (
             <article
-              key={post.slug}
+              key={post.id || post.slug}
               className="flex flex-col h-full bg-white transition-all duration-300 group"
             >
-              {/* Post Cover Image */}
               <Link href={`/blog/${post.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-neutral-100 rounded-none">
                 <div
                   className="absolute inset-0 bg-cover bg-center zoom-effect"
@@ -45,10 +71,8 @@ export default function BlogSection() {
                 />
               </Link>
 
-              {/* Post Details (No horizontal padding to align flush with image edges) */}
               <div className="flex flex-col flex-grow pt-6 justify-between">
                 <div>
-                  {/* Category / Date line exactly like mockup */}
                   <span className="block font-sans text-[10px] font-bold tracking-[0.18em] text-[#B5A898] uppercase mb-3">
                     {post.date} / {post.category}
                   </span>
@@ -64,7 +88,6 @@ export default function BlogSection() {
                   </p>
                 </div>
 
-                {/* Read Full Link */}
                 <div className="pt-2">
                   <Link
                     href={`/blog/${post.slug}`}

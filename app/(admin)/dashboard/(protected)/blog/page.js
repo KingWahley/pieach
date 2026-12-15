@@ -126,7 +126,7 @@ export default function BlogPage() {
       </div>
 
       {/* Stats Section */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '12px', marginBottom: '32px' }}>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
         {[
           { label: 'TOTAL POSTS', value: totalPosts },
           { label: 'PUBLISHED', value: publishedCount },
@@ -150,8 +150,8 @@ export default function BlogPage() {
       </div>
 
       {/* Toolbar */}
-      <div className="bg-white border border-[#DDD5C8] rounded-lg p-5 mb-8 flex items-center gap-4">
-        <div className="search-box" style={{ flex: '1', maxWidth: '100%' }}>
+      <div className="bg-white border border-[#DDD5C8] rounded-lg p-4 sm:p-5 mb-8 flex flex-wrap items-center gap-3 sm:gap-4">
+        <div className="search-box" style={{ flex: '1 1 240px', maxWidth: '100%' }}>
           <Icons.search className="w-4 h-4 text-[#9A8C82]" />
           <input 
             type="text"
@@ -170,7 +170,7 @@ export default function BlogPage() {
             setStatusFilter(e.target.value);
             setCurrentPage(1);
           }}
-          className="px-4 py-3 bg-[#FAF7F2] border border-[#DDD5C8] rounded-md text-[13px] text-[#32171B] outline-none min-w-[150px]"
+          className="px-4 py-3 bg-[#FAF7F2] border border-[#DDD5C8] rounded-md text-[13px] text-[#32171B] outline-none flex-1 sm:flex-none min-w-[140px]"
         >
           <option value="all">All Statuses</option>
           <option value="published">Published</option>
@@ -183,7 +183,7 @@ export default function BlogPage() {
             setCategoryFilter(e.target.value);
             setCurrentPage(1);
           }}
-          className="px-4 py-3 bg-[#FAF7F2] border border-[#DDD5C8] rounded-md text-[13px] text-[#32171B] outline-none min-w-[150px]"
+          className="px-4 py-3 bg-[#FAF7F2] border border-[#DDD5C8] rounded-md text-[13px] text-[#32171B] outline-none flex-1 sm:flex-none min-w-[140px]"
         >
           <option value="all">All Categories</option>
           {categories.map(cat => (
@@ -220,7 +220,7 @@ export default function BlogPage() {
                 <tbody>
                   {paginatedData.map((post) => (
                     <tr key={post.id} className="border-b border-[#F0EBE3] hover:bg-[#FAF7F2] transition-colors">
-                      <td className="px-6 py-5 min-w-[400px]">
+                      <td className="px-4 sm:px-6 py-4 sm:py-5 min-w-[260px] sm:min-w-[340px]">
                         <div className="flex items-start gap-4">
                           <div className="w-16 h-12 rounded bg-[#32171B] overflow-hidden flex-shrink-0 shadow-sm">
                             {post.image ? (

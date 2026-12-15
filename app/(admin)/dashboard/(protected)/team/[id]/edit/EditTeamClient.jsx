@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { useRouter, useParams, usePathname } from 'next/navigation';
+import { useRouter } from 'next/navigation';
+import { useUrlSegment } from '@/hooks/useUrlSegment';
 import DashboardLayout from '@/components/layout/DashboardLayout';
 import TeamMemberForm from '@/components/team/form/TeamMemberForm';
 import { useStore } from '@/hooks/useStore';
@@ -11,10 +12,7 @@ import UnsavedChangesModal from '@/components/modals/UnsavedChangesModal';
 
 export default function EditTeamClient() {
   const router = useRouter();
-  const params = useParams();
-  const pathname = usePathname();
-  const pathSegments = (pathname || '').split('/').filter(Boolean);
-  const id = (pathSegments[2] && pathSegments[2] !== '_') ? decodeURIComponent(pathSegments[2]) : params?.id;
+  const id = useUrlSegment(2);
 
   const { data } = useStore(teamStore);
   const { registerForm, clearForm, isDirty, onSaveAsDraft } = useUnsavedChanges();

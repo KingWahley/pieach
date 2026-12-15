@@ -18,7 +18,7 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-export default function ProjectsPageClient({ initialProjects, categories = [] }) {
+export default function ProjectsPageClient({ initialProjects = [], categories = [] }) {
   const [projects, setProjects] = useState(initialProjects || []);
   const [liveCategories, setLiveCategories] = useState(categories || []);
   const [activeFilter, setActiveFilter] = useState("all");
@@ -154,13 +154,13 @@ export default function ProjectsPageClient({ initialProjects, categories = [] })
 
   // 3. Grid Cards Entrance & Filter Transition animation
   useGSAP(() => {
-    if (!hasScrolledIn || !gridRef.current) return;
+    if (!hasScrolledIn || !gridRef.current || paginatedProjects.length === 0) return;
     gsap.fromTo(
       ".grid-card",
       { opacity: 0, y: 40, rotate: 0.8, scale: 0.98 },
       { opacity: 1, y: 0, rotate: 0, scale: 1, duration: 0.6, stagger: 0.08, ease: "power3.out" }
     );
-  }, { dependencies: [hasScrolledIn, activeFilter, currentPage], scope: gridRef });
+  }, { dependencies: [hasScrolledIn, activeFilter, currentPage, paginatedProjects.length], scope: gridRef });
 
   // 4. Featured Section Animation
   useGSAP(() => {

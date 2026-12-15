@@ -265,7 +265,7 @@ export default function EditContactDetailsPage() {
                 <p className="text-[9px] text-[#9A8C82]">This address will appear on the Contact page and website footer.</p>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-2">
                   <label className="text-[10px] font-bold text-[#32171B] uppercase tracking-wider">Primary Phone Number<span className="text-red-500 ml-0.5">*</span></label>
                   <input 
@@ -286,7 +286,7 @@ export default function EditContactDetailsPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-2">
                   <label className="text-[10px] font-bold text-[#32171B] uppercase tracking-wider">Primary Email<span className="text-red-500 ml-0.5">*</span></label>
                   <input 
@@ -327,7 +327,7 @@ export default function EditContactDetailsPage() {
               <button className="text-[10px] text-[#A87E28] hover:underline font-bold">Clear inactive links →</button>
             </div>
             <div className="p-6 flex flex-col gap-5">
-              <div className="grid grid-cols-2 gap-x-6 gap-y-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
                 {formData.socialLinks.map((link, index) => {
                   return (
                     <div key={index} className="flex flex-col gap-1.5 relative group">
@@ -435,7 +435,7 @@ export default function EditContactDetailsPage() {
               </section>
 
               {/* Contact Summary */}
-              <section className="grid grid-cols-2 gap-6">
+              <section className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
                   <div className="flex items-center gap-2 mb-3">
                     <div className="w-1.5 h-1.5 rounded-full bg-[#D5A73F]" />
